@@ -1,0 +1,6 @@
+[Unit]
+Description=Alerta de falha em %i
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'echo "$(date -Is) FALHA em %i" >> /var/log/etl-alertas.log; logger -p user.err -t alerta-etl "FALHA em %i"'
